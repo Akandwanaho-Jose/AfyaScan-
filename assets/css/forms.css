@@ -1,0 +1,367 @@
+/**
+ * Form Styles - Cervical Cancer Diagnosis Platform
+ * Styling for all forms, inputs, and form validation
+ */
+
+/* ============================================
+   FORM CONTAINERS
+   ============================================ */
+.form-container {
+    max-width: 700px;
+    margin: 2rem auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.form-header {
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+.form-header h2 {
+    color: #1a202c;
+    margin: 0;
+}
+
+.form-header p {
+    color: #718096;
+    margin: 0.5rem 0 0 0;
+    font-size: 0.95rem;
+}
+
+/* ============================================
+   FORM GROUPS
+   ============================================ */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 0.95rem;
+}
+
+.form-group label .required {
+    color: #f56565;
+    margin-left: 0.25rem;
+}
+
+.form-group .help-text {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* ============================================
+   FORM CONTROLS (Inputs, Selects, Textareas)
+   ============================================ */
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #2d3748;
+    background-color: white;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-control:disabled {
+    background-color: #f7fafc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.form-control::placeholder {
+    color: #a0aec0;
+}
+
+/* Textarea specific */
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Select specific */
+select.form-control {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a5568' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 12px;
+    padding-right: 2.5rem;
+    appearance: none;
+}
+
+/* File input */
+input[type="file"].form-control {
+    padding: 0.5rem;
+}
+
+/* ============================================
+   INPUT SIZES
+   ============================================ */
+.form-control-sm {
+    padding: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.form-control-lg {
+    padding: 1rem;
+    font-size: 1.125rem;
+}
+
+/* ============================================
+   FORM VALIDATION STATES
+   ============================================ */
+.form-control.is-valid {
+    border-color: #48bb78;
+}
+
+.form-control.is-valid:focus {
+    box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.1);
+}
+
+.form-control.is-invalid {
+    border-color: #f56565;
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(245, 101, 101, 0.1);
+}
+
+.valid-feedback {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: #38a169;
+}
+
+.invalid-feedback,
+.form-error {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: #e53e3e;
+}
+
+/* ============================================
+   CHECKBOXES & RADIO BUTTONS
+   ============================================ */
+.form-check {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.form-check-input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.5rem;
+    cursor: pointer;
+}
+
+.form-check-label {
+    cursor: pointer;
+    font-weight: normal;
+    margin: 0;
+}
+
+/* ============================================
+   FORM GRID (Two-column layout)
+   ============================================ */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-row.three-col {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.form-col-full {
+    grid-column: 1 / -1;
+}
+
+/* ============================================
+   FORM ACTIONS (Submit buttons area)
+   ============================================ */
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.form-actions .btn {
+    flex: 0 0 auto;
+}
+
+/* ============================================
+   SEARCH FORM
+   ============================================ */
+.search-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.search-form .form-control {
+    flex: 1;
+}
+
+.search-form .btn {
+    flex: 0 0 auto;
+}
+
+/* ============================================
+   FORM SECTIONS (Grouped fields)
+   ============================================ */
+.form-section {
+    margin-bottom: 2rem;
+}
+
+.form-section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* ============================================
+   INPUT GROUPS (with icons or buttons)
+   ============================================ */
+.input-group {
+    display: flex;
+    align-items: stretch;
+}
+
+.input-group .form-control {
+    border-radius: 6px 0 0 6px;
+}
+
+.input-group-append {
+    display: flex;
+}
+
+.input-group-append .btn {
+    border-radius: 0 6px 6px 0;
+}
+
+.input-group-text {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    background-color: #f7fafc;
+    border: 1px solid #cbd5e0;
+    border-left: none;
+    border-radius: 0 6px 6px 0;
+    color: #4a5568;
+}
+
+/* ============================================
+   LOADING STATE
+   ============================================ */
+.form-loading {
+    position: relative;
+}
+
+.form-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+    .form-container {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+
+    .form-row,
+    .form-row.three-col {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+}
+
+/* ============================================
+   CUSTOM FORM ELEMENTS
+   ============================================ */
+
+/* Date input styling */
+input[type="date"].form-control {
+    position: relative;
+}
+
+/* Number input arrows */
+input[type="number"].form-control::-webkit-inner-spin-button,
+input[type="number"].form-control::-webkit-outer-spin-button {
+    opacity: 1;
+}
+
+/* Password visibility toggle */
+.password-toggle {
+    position: relative;
+}
+
+.password-toggle .toggle-btn {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #718096;
+}
+
+/* Required field indicator */
+.required-fields-note {
+    font-size: 0.875rem;
+    color: #718096;
+    margin-bottom: 1.5rem;
+}
+
+.required-fields-note .required {
+    color: #f56565;
+}

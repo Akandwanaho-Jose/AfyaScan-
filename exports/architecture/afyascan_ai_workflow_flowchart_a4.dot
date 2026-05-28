@@ -1,0 +1,94 @@
+digraph AfyaScan_AI_Workflow_A4 {
+  graph [
+    rankdir=TB,
+    bgcolor=white,
+    splines=ortho,
+    nodesep=0.32,
+    ranksep=0.42,
+    margin=0.15,
+    size="7.8,11.0!",
+    ratio=compress,
+    dpi=300,
+    pad=0.15
+  ];
+
+  node [
+    fontname=Arial,
+    fontsize=9.5,
+    style="rounded,filled",
+    color="#2E5AAC",
+    fillcolor="#EAF1FF",
+    fontcolor="#111827",
+    margin="0.08,0.05",
+    width=1.65,
+    height=0.45
+  ];
+
+  edge [
+    fontname=Arial,
+    fontsize=8,
+    color="#374151",
+    arrowsize=0.65
+  ];
+
+  start [label="Start", shape=oval, fillcolor="#D1FAE5", color="#059669"];
+  login [label="User Login\nRole-Based Access"];
+  patient [label="Register / Search\nPatient"];
+  specimen [label="Register Specimen\nor Slide"];
+  upload [label="Upload Microscopy\nImage"];
+  store1 [label="Store Image\n+ Metadata", shape=cylinder, fillcolor="#F3F4F6", color="#6B7280"];
+
+  valid [label="Valid\nMicroscopy\nImage?", shape=diamond, fillcolor="#FFF7ED", color="#F97316", width=1.25, height=0.85];
+  reject_img [label="Flag Image\nRequest Re-upload", fillcolor="#FEE2E2", color="#DC2626"];
+
+  ai [label="Run AI-Assisted\nScreening"];
+  domain [label="Image Validation\nDomain Gate"];
+  model [label="YOLO Bacilli\nDetection Model"];
+  output [label="AI Output\nCount • Confidence\nAnnotated Image"];
+  save_results [label="Save AI Results\n+ Annotated Image", shape=cylinder, fillcolor="#F3F4F6", color="#6B7280"];
+
+  review [label="Lab Reviewer\nReviews Output"];
+  decision [label="Approve\nAI Result?", shape=diamond, fillcolor="#FFF7ED", color="#F97316", width=1.25, height=0.85];
+  correct [label="Correct / Reject\nAdd Notes", fillcolor="#FEF3C7", color="#D97706"];
+  final [label="Finalize Reviewed\nResult", fillcolor="#D1FAE5", color="#059669"];
+
+  report [label="Generate Screening\nReport"];
+  dashboard [label="Update Dashboard\n+ Analytics"];
+  end [label="End:\nTraceable Reviewed\nScreening Record", shape=oval, fillcolor="#D1FAE5", color="#059669"];
+
+  note [
+    label="Key Principle:\nAI supports screening.\nFinal decision remains\nwith laboratory staff.",
+    shape=note,
+    fillcolor="#EFF6FF",
+    color="#2563EB",
+    fontsize=8.5,
+    width=1.8
+  ];
+
+  start -> login;
+  login -> patient;
+  patient -> specimen;
+  specimen -> upload;
+  upload -> store1;
+  store1 -> valid;
+  valid -> reject_img [label="No"];
+  reject_img -> upload [label="Re-upload"];
+  valid -> ai [label="Yes"];
+  ai -> domain;
+  domain -> model;
+  model -> output;
+  output -> save_results;
+  save_results -> review;
+  review -> decision;
+  decision -> final [label="Yes"];
+  decision -> correct [label="No"];
+  correct -> final;
+  final -> report;
+  report -> dashboard;
+  dashboard -> end;
+  review -> note [style=dashed, arrowhead=none];
+
+  { rank=same; valid; reject_img; }
+  { rank=same; review; note; }
+  { rank=same; decision; correct; }
+}

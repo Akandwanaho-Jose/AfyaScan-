@@ -1,0 +1,99 @@
+digraph AfyaScan_AI_System_Architecture_Simple_A4 {
+  graph [
+    rankdir=LR,
+    bgcolor=white,
+    splines=ortho,
+    nodesep=0.65,
+    ranksep=0.85,
+    margin=0.15,
+    size="11.0,7.8!",
+    ratio=compress,
+    dpi=300,
+    pad=0.15,
+    label="AfyaScan AI System Architecture",
+    labelloc=t,
+    fontsize=22,
+    fontname=Arial
+  ];
+
+  node [
+    fontname=Arial,
+    fontsize=11,
+    style="rounded,filled",
+    fontcolor="#111827",
+    margin="0.10,0.06",
+    width=1.9,
+    height=0.7
+  ];
+
+  edge [
+    fontname=Arial,
+    fontsize=9,
+    color="#334155",
+    arrowsize=0.75
+  ];
+
+  users [
+    label="Users\nHealth worker\nLab staff\nAdministrator",
+    fillcolor="#D1FAE5",
+    color="#059669"
+  ];
+
+  frontend [
+    label="Browser Web App\nDashboard\nPatient records\nSpecimen tracking\nImage upload\nAI screening workspace\nReview and reports",
+    fillcolor="#EAF1FF",
+    color="#2E5AAC"
+  ];
+
+  backend [
+    label="PHP Backend\nAuthentication\nRole-based access\nWorkflow logic\nImage handling\nAI job request\nReport generation",
+    fillcolor="#EEF2FF",
+    color="#4F46E5"
+  ];
+
+  ai [
+    label="AI Screening Engine\nPython runtime\nImage validation\nYOLO bacilli model\nBacilli detections\nDetection confidence\nAnnotated image",
+    fillcolor="#FFF7ED",
+    color="#F97316"
+  ];
+
+  storage [
+    label="Storage\nMySQL database\nImage files\nAnnotated images\nReports",
+    fillcolor="#F3F4F6",
+    color="#6B7280"
+  ];
+
+  review [
+    label="Human Laboratory Review\nReviewer approves, corrects, or rejects AI output\nFinal decision remains with trained laboratory staff",
+    fillcolor="#FEF3C7",
+    color="#D97706"
+  ];
+
+  reports [
+    label="Dashboards and Reports\nScreening summary\nPending reviews\nSuspected TB support\nPublic health monitoring",
+    fillcolor="#EAF1FF",
+    color="#2E5AAC"
+  ];
+
+  integrations [
+    label="Future Government / Health-System Integrations\nDHIS2, national lab systems, facility registries, identity services, notifications",
+    fillcolor="#ECFEFF",
+    color="#0891B2"
+  ];
+
+  principle [
+    label="Core Principle\nAI assists. Humans confirm.",
+    fillcolor="#EFF6FF",
+    color="#2563EB"
+  ];
+
+  users -> frontend [label="access"];
+  frontend -> backend [label="requests"];
+  backend -> ai [label="screen"];
+  ai -> storage [label="save"];
+
+  backend -> review;
+  storage -> reports;
+  reports -> integrations [style=dashed, color="#0891B2"];
+  principle -> review [style=dashed, arrowhead=none, color="#2563EB"];
+}

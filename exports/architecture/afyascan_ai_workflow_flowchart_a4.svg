@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 800 1131" role="img" aria-labelledby="title desc">
+  <title id="title">AfyaScan AI Workflow Flowchart</title>
+  <desc id="desc">A4 portrait workflow diagram showing patient registration, specimen tracking, image upload, AI-assisted screening, laboratory review, reporting, and dashboard monitoring.</desc>
+  <defs>
+    <style>
+      .page-title { font-family: Arial, Helvetica, sans-serif; font-size: 24px; font-weight: 700; fill: #0f2b43; }
+      .subtitle { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #51657d; }
+      .node-text { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: 700; fill: #111827; text-anchor: middle; }
+      .small-text { font-family: Arial, Helvetica, sans-serif; font-size: 10px; fill: #374151; text-anchor: middle; }
+      .edge-label { font-family: Arial, Helvetica, sans-serif; font-size: 10px; font-weight: 700; fill: #374151; }
+      .box { fill: #eaf1ff; stroke: #2e5aac; stroke-width: 1.5; }
+      .store { fill: #f3f4f6; stroke: #6b7280; stroke-width: 1.5; }
+      .green { fill: #d1fae5; stroke: #059669; stroke-width: 1.5; }
+      .orange { fill: #fff7ed; stroke: #f97316; stroke-width: 1.5; }
+      .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 1.5; }
+      .amber { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; }
+      .note { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; }
+      .arrow { fill: none; stroke: #374151; stroke-width: 1.4; }
+      .dash { fill: none; stroke: #2563eb; stroke-width: 1.2; stroke-dasharray: 6 5; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#374151"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="1131" fill="#ffffff"/>
+  <text x="400" y="42" class="page-title" text-anchor="middle">AfyaScan AI Workflow</text>
+  <text x="400" y="63" class="subtitle" text-anchor="middle">Patient registration to AI-assisted screening, human laboratory review, reporting, and monitoring</text>
+
+  <!-- Main workflow nodes -->
+  <g id="start">
+    <rect x="300" y="86" width="200" height="42" rx="21" class="green"/>
+    <text x="400" y="112" class="node-text">Start</text>
+  </g>
+
+  <g id="login">
+    <rect x="300" y="154" width="200" height="54" rx="9" class="box"/>
+    <text x="400" y="176" class="node-text">User Login</text>
+    <text x="400" y="193" class="small-text">Role-Based Access</text>
+  </g>
+
+  <g id="patient">
+    <rect x="300" y="234" width="200" height="54" rx="9" class="box"/>
+    <text x="400" y="256" class="node-text">Register / Search</text>
+    <text x="400" y="273" class="small-text">Patient</text>
+  </g>
+
+  <g id="specimen">
+    <rect x="300" y="314" width="200" height="54" rx="9" class="box"/>
+    <text x="400" y="336" class="node-text">Register Specimen</text>
+    <text x="400" y="353" class="small-text">or Slide</text>
+  </g>
+
+  <g id="upload">
+    <rect x="300" y="394" width="200" height="54" rx="9" class="box"/>
+    <text x="400" y="416" class="node-text">Upload Microscopy</text>
+    <text x="400" y="433" class="small-text">Image</text>
+  </g>
+
+  <g id="store1">
+    <path d="M320 482 C320 471,480 471,480 482 L480 532 C480 543,320 543,320 532 Z" class="store"/>
+    <path d="M320 482 C320 493,480 493,480 482" class="store" fill="none"/>
+    <text x="400" y="504" class="node-text">Store Image</text>
+    <text x="400" y="521" class="small-text">+ Metadata</text>
+  </g>
+
+  <g id="valid">
+    <path d="M400 562 L492 615 L400 668 L308 615 Z" class="orange"/>
+    <text x="400" y="607" class="node-text">Valid</text>
+    <text x="400" y="624" class="small-text">Microscopy Image?</text>
+  </g>
+
+  <g id="reject-img">
+    <rect x="548" y="588" width="176" height="54" rx="9" class="red"/>
+    <text x="636" y="610" class="node-text">Flag Image</text>
+    <text x="636" y="627" class="small-text">Request Re-upload</text>
+  </g>
+
+  <g id="ai">
+    <rect x="300" y="700" width="200" height="54" rx="9" class="box"/>
+    <text x="400" y="722" class="node-text">Run AI-Assisted</text>
+    <text x="400" y="739" class="small-text">Screening</text>
+  </g>
+
+  <g id="domain">
+    <rect x="300" y="780" width="200" height="54" rx="9" class="box"/>
+    <text x="400" y="802" class="node-text">Image Validation</text>
+    <text x="400" y="819" class="small-text">Domain Gate</text>
+  </g>
+
+  <g id="model">
+    <rect x="300" y="860" width="200" height="54" rx="9" class="box"/>
+    <text x="400" y="882" class="node-text">YOLO Bacilli</text>
+    <text x="400" y="899" class="small-text">Detection Model</text>
+  </g>
+
+  <g id="output">
+    <rect x="300" y="940" width="200" height="64" rx="9" class="box"/>
+    <text x="400" y="963" class="node-text">AI Output</text>
+    <text x="400" y="980" class="small-text">Count • Confidence</text>
+    <text x="400" y="996" class="small-text">Annotated Image</text>
+  </g>
+
+  <g id="save-results">
+    <path d="M320 1038 C320 1027,480 1027,480 1038 L480 1088 C480 1099,320 1099,320 1088 Z" class="store"/>
+    <path d="M320 1038 C320 1049,480 1049,480 1038" class="store" fill="none"/>
+    <text x="400" y="1060" class="node-text">Save AI Results</text>
+    <text x="400" y="1077" class="small-text">+ Annotated Image</text>
+  </g>
+
+  <!-- Right column review/reporting, folded upward to fit A4 -->
+  <g id="review">
+    <rect x="64" y="780" width="184" height="54" rx="9" class="box"/>
+    <text x="156" y="802" class="node-text">Lab Reviewer</text>
+    <text x="156" y="819" class="small-text">Reviews Output</text>
+  </g>
+
+  <g id="decision">
+    <path d="M156 860 L240 914 L156 968 L72 914 Z" class="orange"/>
+    <text x="156" y="907" class="node-text">Approve</text>
+    <text x="156" y="924" class="small-text">AI Result?</text>
+  </g>
+
+  <g id="correct">
+    <rect x="64" y="1002" width="184" height="54" rx="9" class="amber"/>
+    <text x="156" y="1024" class="node-text">Correct / Reject</text>
+    <text x="156" y="1041" class="small-text">Add Notes</text>
+  </g>
+
+  <g id="final">
+    <rect x="552" y="780" width="184" height="54" rx="9" class="green"/>
+    <text x="644" y="802" class="node-text">Finalize Reviewed</text>
+    <text x="644" y="819" class="small-text">Result</text>
+  </g>
+
+  <g id="report">
+    <rect x="552" y="860" width="184" height="54" rx="9" class="box"/>
+    <text x="644" y="882" class="node-text">Generate Screening</text>
+    <text x="644" y="899" class="small-text">Report</text>
+  </g>
+
+  <g id="dashboard">
+    <rect x="552" y="940" width="184" height="54" rx="9" class="box"/>
+    <text x="644" y="962" class="node-text">Update Dashboard</text>
+    <text x="644" y="979" class="small-text">+ Analytics</text>
+  </g>
+
+  <g id="end">
+    <rect x="542" y="1028" width="204" height="60" rx="30" class="green"/>
+    <text x="644" y="1051" class="node-text">End</text>
+    <text x="644" y="1068" class="small-text">Traceable Reviewed</text>
+    <text x="644" y="1084" class="small-text">Screening Record</text>
+  </g>
+
+  <g id="note">
+    <path d="M48 610 L216 610 L216 700 L188 728 L48 728 Z" class="note"/>
+    <path d="M188 728 L188 700 L216 700" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+    <text x="132" y="635" class="node-text">Key Principle</text>
+    <text x="132" y="655" class="small-text">AI supports screening.</text>
+    <text x="132" y="671" class="small-text">Final decision remains</text>
+    <text x="132" y="687" class="small-text">with laboratory staff.</text>
+  </g>
+
+  <!-- Arrows: main vertical chain -->
+  <path d="M400 128 L400 154" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M400 208 L400 234" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M400 288 L400 314" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M400 368 L400 394" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M400 448 L400 472" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M400 532 L400 562" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M400 668 L400 700" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M400 754 L400 780" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M400 834 L400 860" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M400 914 L400 940" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M400 1004 L400 1028" class="arrow" marker-end="url(#arrowhead)"/>
+
+  <!-- Validation branch -->
+  <path d="M492 615 L548 615" class="arrow" marker-end="url(#arrowhead)"/>
+  <text x="514" y="605" class="edge-label">No</text>
+  <path d="M636 588 L636 421 L510 421" class="arrow" marker-end="url(#arrowhead)"/>
+  <text x="648" y="500" class="edge-label">Re-upload</text>
+  <text x="410" y="690" class="edge-label">Yes</text>
+
+  <!-- Folded review/reporting flow -->
+  <path d="M320 1064 L280 1064 L280 807 L248 807" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M156 834 L156 860" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M240 914 L524 914 L524 807 L552 807" class="arrow" marker-end="url(#arrowhead)"/>
+  <text x="260" y="904" class="edge-label">Yes</text>
+  <path d="M156 968 L156 1002" class="arrow" marker-end="url(#arrowhead)"/>
+  <text x="166" y="988" class="edge-label">No</text>
+  <path d="M248 1029 L524 1029 L524 827 L552 827" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M644 834 L644 860" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M644 914 L644 940" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M644 994 L644 1028" class="arrow" marker-end="url(#arrowhead)"/>
+
+  <!-- Principle note connector -->
+  <path d="M156 780 L156 728" class="dash"/>
+
+  <text x="400" y="1114" class="subtitle" text-anchor="middle">Architecture principle: traceability from patient → specimen → image → AI output → laboratory review → report.</text>
+</svg>

@@ -1,0 +1,38 @@
+config/mail.local.php
+config/database.local.php
+
+# Local environment and secrets
+.env
+.env.*
+*.local
+
+# Runtime uploads and generated reports
+uploads/**
+!uploads/.gitkeep
+!uploads/ai_analysis/
+!uploads/ai_analysis/.gitkeep
+!uploads/ai_analysis/annotated/
+!uploads/ai_analysis/annotated/.gitkeep
+!uploads/ai_analysis/reports/
+!uploads/ai_analysis/reports/.gitkeep
+!uploads/slides/
+!uploads/slides/.gitkeep
+!uploads/slides/originals/
+!uploads/slides/originals/.gitkeep
+!uploads/slides/thumbnails/
+!uploads/slides/thumbnails/.gitkeep
+
+# Local model weights are deployment artifacts.
+ai_runtime/models/*.pt
+!ai_runtime/models/.gitkeep
+
+# Generated dataset/report archives
+*.zip
+*.tar
+*.tar.gz
+
+# OS/editor noise
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
