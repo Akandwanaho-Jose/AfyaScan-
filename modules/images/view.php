@@ -41,7 +41,7 @@ $query = "SELECT
           LEFT JOIN slides s ON i.slide_id = s.slide_id
           LEFT JOIN patients p ON s.patient_id = p.patient_id
           LEFT JOIN users u ON i.uploaded_by = u.user_id
-          WHERE i.image_id = ?";
+          WHERE i.image_id = ? AND COALESCE(i.is_active, 1) = 1";
 
 $stmt = $conn->prepare($query);
 $stmt->bind_param("i", $image_id);

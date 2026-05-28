@@ -25,7 +25,7 @@ $status_filter = isset($_GET['status']) ? sanitize($_GET['status']) : '';
 $label_filter = isset($_GET['label']) ? sanitize($_GET['label']) : '';
 $search = isset($_GET['search']) ? sanitize($_GET['search']) : '';
 
-$where_conditions = ["l.labeled_by = ?"];
+$where_conditions = ["l.labeled_by = ?", "COALESCE(l.is_active, 1) = 1"];
 $params = [$user_id];
 $types = "i";
 
@@ -112,7 +112,7 @@ $stats_stmt = $conn->prepare("
         SUM(CASE WHEN verification_status = 'approved' THEN 1 ELSE 0 END) as approved,
         SUM(CASE WHEN verification_status = 'rejected' THEN 1 ELSE 0 END) as rejected
     FROM labels
-    WHERE labeled_by = ?
+    WHERE labeled_by = ? AND COALESCE(is_active, 1) = 1
 ");
 $stats_stmt->bind_param("i", $user_id);
 $stats_stmt->execute();

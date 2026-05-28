@@ -22,7 +22,7 @@ $status_filter = isset($_GET['status']) ? trim($_GET['status']) : '';
 $date_from = isset($_GET['date_from']) ? trim($_GET['date_from']) : '';
 $date_to = isset($_GET['date_to']) ? trim($_GET['date_to']) : '';
 
-$where_clauses = ["1=1"];
+$where_clauses = ["COALESCE(s.is_active, 1) = 1"];
 $params = [];
 $types = '';
 
@@ -109,7 +109,7 @@ $sql = "SELECT
             p.sex,
             p.hiv_status,
             CONCAT(COALESCE(p.first_name, ''), ' ', COALESCE(p.surname, '')) as patient_name,
-            (SELECT COUNT(*) FROM images WHERE slide_id = s.slide_id) as image_count,
+            (SELECT COUNT(*) FROM images WHERE slide_id = s.slide_id AND COALESCE(is_active, 1) = 1) as image_count,
             (SELECT COUNT(*) FROM microscopy_results WHERE slide_id = s.slide_id) as reading_count,
             (SELECT COUNT(*) FROM ai_results WHERE slide_id = s.slide_id) as ai_count
         FROM slides s
@@ -143,7 +143,7 @@ if ($quality_result) {
 }
 
 $status_counts = ['pending' => 0, 'digitized' => 0, 'analyzed' => 0, 'reviewed' => 0];
-$status_result = $conn->query("SELECT status, COUNT(*) AS cnt FROM slides GROUP BY status");
+$status_result = $conn->query("SELECT status, COUNT(*) AS cnt FROM slides WHERE COALESCE(is_active, 1) = 1 GROUP BY status");
 if ($status_result) {
     while ($row = $status_result->fetch_assoc()) {
         if (isset($status_counts[$row['status']])) {

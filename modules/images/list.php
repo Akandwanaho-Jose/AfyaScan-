@@ -20,7 +20,7 @@ $page = max(1, intval($_GET['page'] ?? 1));
 $per_page = 12;
 $offset = ($page - 1) * $per_page;
 
-$where_conditions = [];
+$where_conditions = ["COALESCE(i.is_active, 1) = 1"];
 $params = [];
 $param_types = '';
 
@@ -49,7 +49,7 @@ if ($search !== '') {
     $param_types .= 'ssssss';
 }
 
-$where_clause = $where_conditions ? "WHERE " . implode(" AND ", $where_conditions) : "";
+$where_clause = "WHERE " . implode(" AND ", $where_conditions);
 
 $count_query = "SELECT COUNT(*) as total
                 FROM images i
@@ -97,13 +97,13 @@ $stmt->bind_param($query_types, ...$query_params);
 $stmt->execute();
 $images = $stmt->get_result();
 
-$slides = $conn->query("SELECT slide_id, slide_code FROM slides ORDER BY created_at DESC LIMIT 80");
+$slides = $conn->query("SELECT slide_id, slide_code FROM slides WHERE COALESCE(is_active, 1) = 1 ORDER BY created_at DESC LIMIT 80");
 
 $stats = [
-    'total' => (int) $conn->query("SELECT COUNT(*) as cnt FROM images")->fetch_assoc()['cnt'],
-    'uploaded' => (int) $conn->query("SELECT COUNT(*) as cnt FROM images WHERE status = 'uploaded'")->fetch_assoc()['cnt'],
-    'ready_for_ai' => (int) $conn->query("SELECT COUNT(*) as cnt FROM images WHERE status IN ('ready_for_ai', 'ai_analyzed')")->fetch_assoc()['cnt'],
-    'ai_analyzed' => (int) $conn->query("SELECT COUNT(*) as cnt FROM images WHERE status = 'ai_analyzed'")->fetch_assoc()['cnt'],
+    'total' => (int) $conn->query("SELECT COUNT(*) as cnt FROM images WHERE COALESCE(is_active, 1) = 1")->fetch_assoc()['cnt'],
+    'uploaded' => (int) $conn->query("SELECT COUNT(*) as cnt FROM images WHERE COALESCE(is_active, 1) = 1 AND status = 'uploaded'")->fetch_assoc()['cnt'],
+    'ready_for_ai' => (int) $conn->query("SELECT COUNT(*) as cnt FROM images WHERE COALESCE(is_active, 1) = 1 AND status IN ('ready_for_ai', 'ai_analyzed')")->fetch_assoc()['cnt'],
+    'ai_analyzed' => (int) $conn->query("SELECT COUNT(*) as cnt FROM images WHERE COALESCE(is_active, 1) = 1 AND status = 'ai_analyzed'")->fetch_assoc()['cnt'],
 ];
 
 $active_filters = $filter_slide > 0 || $filter_status !== '' || $filter_quality !== '' || $search !== '';

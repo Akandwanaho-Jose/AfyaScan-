@@ -302,7 +302,8 @@ CREATE TABLE `images` (
   `uploaded_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `uploaded_by` int(11) DEFAULT NULL,
-  `notes` text DEFAULT NULL
+  `notes` text DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -365,7 +366,8 @@ CREATE TABLE `labels` (
   `dataset_split` enum('train','validation','test','excluded') DEFAULT NULL,
   `labeled_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `verified_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `is_active` tinyint(1) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -403,7 +405,7 @@ DELIMITER $$
 CREATE TRIGGER `trg_slide_microscopy_complete` AFTER INSERT ON `microscopy_results` FOR EACH ROW BEGIN
     DECLARE reading_count INT;
 
-    SELECT COUNT(DISTINCT reader_number)
+    SELECT COUNT(DISTINCT microscopist_id)
     INTO reading_count
     FROM microscopy_results
     WHERE slide_id = NEW.slide_id;
@@ -551,7 +553,8 @@ CREATE TABLE `slides` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `created_by` int(11) DEFAULT NULL,
-  `notes` text DEFAULT NULL
+  `notes` text DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -899,7 +902,8 @@ ALTER TABLE `images`
   ADD KEY `uploaded_by` (`uploaded_by`),
   ADD KEY `idx_slide_id` (`slide_id`),
   ADD KEY `idx_status` (`status`),
-  ADD KEY `idx_overall_quality` (`overall_quality`);
+  ADD KEY `idx_overall_quality` (`overall_quality`),
+  ADD KEY `idx_active` (`is_active`);
 
 --
 -- Indexes for table `labels`
@@ -913,7 +917,8 @@ ALTER TABLE `labels`
   ADD KEY `idx_label` (`label`),
   ADD KEY `idx_verification_status` (`verification_status`),
   ADD KEY `idx_dataset_split` (`dataset_split`),
-  ADD KEY `idx_grade` (`grade`);
+  ADD KEY `idx_grade` (`grade`),
+  ADD KEY `idx_active` (`is_active`);
 
 --
 -- Indexes for table `microscopy_results`
@@ -968,7 +973,8 @@ ALTER TABLE `slides`
   ADD KEY `idx_patient_id` (`patient_id`),
   ADD KEY `idx_collection_date` (`collection_date`),
   ADD KEY `idx_status` (`status`),
-  ADD KEY `idx_smear_grade` (`smear_grade`);
+  ADD KEY `idx_smear_grade` (`smear_grade`),
+  ADD KEY `idx_active` (`is_active`);
 
 --
 -- Indexes for table `specimens`

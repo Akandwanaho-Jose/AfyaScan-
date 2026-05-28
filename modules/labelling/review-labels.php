@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['lab
                 SET verification_status = 'approved',
                     verified_by = ?,
                     verified_at = CURRENT_TIMESTAMP
-                WHERE label_id = ? AND verification_status = 'pending'
+                WHERE label_id = ? AND verification_status = 'pending' AND COALESCE(is_active, 1) = 1
             ");
             $stmt->bind_param("ii", $user_id, $label_id);
             $stmt->execute();
@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['lab
                     verified_by = ?,
                     verified_at = CURRENT_TIMESTAMP,
                     labeling_notes = CONCAT(COALESCE(labeling_notes, ''), '\n\n[REVIEWER FEEDBACK]: ', ?)
-                WHERE label_id = ? AND verification_status = 'pending'
+                WHERE label_id = ? AND verification_status = 'pending' AND COALESCE(is_active, 1) = 1
             ");
             $stmt->bind_param("isi", $user_id, $review_notes, $label_id);
             $stmt->execute();
@@ -84,7 +84,7 @@ $records_per_page = 8;
 $page = isset($_GET['page']) ? max(1, intval($_GET['page'])) : 1;
 $offset = ($page - 1) * $records_per_page;
 
-$count_stmt = $conn->prepare("SELECT COUNT(*) as total FROM labels WHERE verification_status = 'pending'");
+$count_stmt = $conn->prepare("SELECT COUNT(*) as total FROM labels WHERE verification_status = 'pending' AND COALESCE(is_active, 1) = 1");
 $count_stmt->execute();
 $total_records = (int) ($count_stmt->get_result()->fetch_assoc()['total'] ?? 0);
 $count_stmt->close();
@@ -113,7 +113,7 @@ $stmt = $conn->prepare("
     JOIN slides s ON i.slide_id = s.slide_id
     JOIN patients p ON s.patient_id = p.patient_id
     JOIN users u ON l.labeled_by = u.user_id
-    WHERE l.verification_status = 'pending'
+    WHERE l.verification_status = 'pending' AND COALESCE(l.is_active, 1) = 1
     ORDER BY l.labeled_at ASC
     LIMIT ? OFFSET ?
 ");
@@ -128,6 +128,7 @@ $stats_stmt = $conn->prepare("
         SUM(CASE WHEN verification_status = 'approved' AND verified_by = ? THEN 1 ELSE 0 END) as approved_by_me,
         SUM(CASE WHEN verification_status = 'rejected' AND verified_by = ? THEN 1 ELSE 0 END) as rejected_by_me
     FROM labels
+    WHERE COALESCE(is_active, 1) = 1
 ");
 $stats_stmt->bind_param("ii", $user_id, $user_id);
 $stats_stmt->execute();

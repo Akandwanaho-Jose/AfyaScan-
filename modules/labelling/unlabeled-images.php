@@ -31,7 +31,7 @@ $slide_filter = isset($_GET['slide']) ? sanitize($_GET['slide']) : '';
 $lab_number_filter = isset($_GET['lab_number']) ? sanitize($_GET['lab_number']) : '';
 $quality_filter = isset($_GET['quality']) ? sanitize($_GET['quality']) : '';
 
-$where_conditions = ["l.label_id IS NULL"];
+$where_conditions = ["l.label_id IS NULL", "COALESCE(i.is_active, 1) = 1"];
 $params = [];
 $types = "";
 
@@ -58,7 +58,7 @@ $where_clause = implode(" AND ", $where_conditions);
 $count_sql = "
     SELECT COUNT(*) as total
     FROM images i
-    LEFT JOIN labels l ON i.image_id = l.image_id
+    LEFT JOIN labels l ON i.image_id = l.image_id AND COALESCE(l.is_active, 1) = 1
     JOIN slides s ON i.slide_id = s.slide_id
     JOIN patients p ON s.patient_id = p.patient_id
     WHERE $where_clause
@@ -85,7 +85,7 @@ $sql = "
         s.slide_code,
         s.lab_number
     FROM images i
-    LEFT JOIN labels l ON i.image_id = l.image_id
+    LEFT JOIN labels l ON i.image_id = l.image_id AND COALESCE(l.is_active, 1) = 1
     JOIN slides s ON i.slide_id = s.slide_id
     JOIN patients p ON s.patient_id = p.patient_id
     WHERE $where_clause
@@ -107,18 +107,18 @@ $stats = [
     'excellent_quality' => $conn->query("
         SELECT COUNT(*) as cnt
         FROM images i
-        LEFT JOIN labels l ON i.image_id = l.image_id
-        WHERE l.label_id IS NULL AND i.overall_quality = 'excellent'
+        LEFT JOIN labels l ON i.image_id = l.image_id AND COALESCE(l.is_active, 1) = 1
+        WHERE l.label_id IS NULL AND COALESCE(i.is_active, 1) = 1 AND i.overall_quality = 'excellent'
     ")->fetch_assoc()['cnt'] ?? 0,
     'my_labels_today' => $conn->query("
         SELECT COUNT(*) as cnt
         FROM labels
-        WHERE labeled_by = {$user_id} AND DATE(labeled_at) = CURDATE()
+        WHERE labeled_by = {$user_id} AND COALESCE(is_active, 1) = 1 AND DATE(labeled_at) = CURDATE()
     ")->fetch_assoc()['cnt'] ?? 0,
     'pending_review' => $conn->query("
         SELECT COUNT(*) as cnt
         FROM labels
-        WHERE verification_status = 'pending'
+        WHERE verification_status = 'pending' AND COALESCE(is_active, 1) = 1
     ")->fetch_assoc()['cnt'] ?? 0
 ];
 

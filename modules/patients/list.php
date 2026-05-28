@@ -239,11 +239,11 @@ require_once '../../includes/header.php';
                                         <a href="edit.php?id=<?= (int) $row['patient_id'] ?>" class="btn btn-sm btn-outline-secondary">
                                             Edit
                                         </a>
-                                        <?php if (hasPermission('delete', 'patients')): ?>
+                                        <?php if (hasPermission('patients', 'delete')): ?>
                                             <a href="delete.php?id=<?= (int) $row['patient_id'] ?>"
                                                class="btn btn-sm btn-outline-danger"
-                                               onclick="return confirm('Are you sure you want to delete this patient?')">
-                                                Delete
+                                               onclick="return confirm('Archive this patient and linked workflow records? The records will be preserved for audit history.')">
+                                                Archive
                                             </a>
                                         <?php endif; ?>
                                     </div>

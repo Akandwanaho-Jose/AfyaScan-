@@ -28,7 +28,7 @@ if ($user_id == getCurrentUserId()) {
 }
 
 // Fetch user details
-$stmt = $conn->prepare("SELECT username, first_name, last_name FROM users WHERE user_id = ?");
+$stmt = $conn->prepare("SELECT username, first_name, last_name, is_active FROM users WHERE user_id = ?");
 $stmt->bind_param("i", $user_id);
 $stmt->execute();
 $result = $stmt->get_result();
@@ -42,18 +42,24 @@ if ($result->num_rows === 0) {
 $user = $result->fetch_assoc();
 $stmt->close();
 
-// Delete user
-$delete_stmt = $conn->prepare("DELETE FROM users WHERE user_id = ?");
+if ((int) $user['is_active'] === 0) {
+    $_SESSION['success_message'] = "User '{$user['username']}' is already inactive.";
+    redirect('list.php');
+    exit;
+}
+
+// Deactivate user instead of hard-deleting records referenced by audit, labels, reports, or password resets.
+$delete_stmt = $conn->prepare("UPDATE users SET is_active = 0, updated_at = NOW() WHERE user_id = ?");
 $delete_stmt->bind_param("i", $user_id);
 
 if ($delete_stmt->execute()) {
     // Log activity
     $fullName = trim(($user['first_name'] ?? '') . ' ' . ($user['last_name'] ?? ''));
-    logActivity($conn, 'delete_user', 'users', $user_id, null, ['username' => $user['username'], 'name' => $fullName]);
+    logActivity($conn, 'deactivate_user', 'users', $user_id, null, ['username' => $user['username'], 'name' => $fullName]);
 
-    $_SESSION['success_message'] = "User '{$user['username']}' has been deleted successfully.";
+    $_SESSION['success_message'] = "User '{$user['username']}' has been deactivated successfully.";
 } else {
-    $_SESSION['error_message'] = "Error deleting user: " . $conn->error;
+    $_SESSION['error_message'] = "Error deactivating user: " . $conn->error;
 }
 
 $delete_stmt->close();

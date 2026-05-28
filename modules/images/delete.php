@@ -1,10 +1,10 @@
 <?php
 /**
- * Delete Image - TB AI Validation Platform
- * Delete digitized slide image with confirmation
+ * Archive Image - TB AI Validation Platform
+ * Archive digitized slide image with confirmation.
  */
 
-$pageTitle = "Delete Image";
+$pageTitle = "Archive Image";
 
 require_once '../../config/database.php';
 require_once '../../config/session.php';
@@ -33,7 +33,7 @@ $query = "SELECT i.*, s.slide_code, p.first_name, p.surname
           FROM images i
           LEFT JOIN slides s ON i.slide_id = s.slide_id
           LEFT JOIN patients p ON s.patient_id = p.patient_id
-          WHERE i.image_id = ?";
+          WHERE i.image_id = ? AND COALESCE(i.is_active, 1) = 1";
 
 $stmt = $conn->prepare($query);
 $stmt->bind_param("i", $image_id);
@@ -59,77 +59,21 @@ if (!$is_admin && $image['uploaded_by'] != $current_user_id) {
     exit();
 }
 
-// Handle deletion confirmation
+// Handle archive confirmation
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_delete'])) {
-    $delete_files = isset($_POST['delete_files']);
-
-    // Begin transaction
     $conn->begin_transaction();
 
     try {
-        // Delete related AI analyses first (if table exists and has records)
-        $table_check = $conn->query("SHOW TABLES LIKE 'ai_results'");
-        if ($table_check && $table_check->num_rows > 0) {
-            $delete_analyses = "DELETE FROM ai_results WHERE slide_id = ?";
-            $stmt = $conn->prepare($delete_analyses);
-            if ($stmt) {
-                $stmt->bind_param("i", $image['slide_id']);
-                $stmt->execute();
-                $stmt->close();
-            }
-        }
-
-        // Delete the image record
-        $delete_image = "DELETE FROM images WHERE image_id = ?";
+        $delete_image = "UPDATE images SET is_active = 0, updated_at = NOW() WHERE image_id = ?";
         $stmt = $conn->prepare($delete_image);
         $stmt->bind_param("i", $image_id);
         $stmt->execute();
         $stmt->close();
 
-        // Commit transaction
         $conn->commit();
+        logActivity($conn, 'archive_image', 'image', $image_id, $image, null);
 
-        // Delete physical files if requested
-        $file_deletion_message = '';
-        if ($delete_files) {
-            $files_deleted = [];
-            $files_failed = [];
-
-            // Delete main image file
-            if (!empty($image['filepath'])) {
-                $main_file_path = '../../' . $image['filepath'];
-                if (file_exists($main_file_path)) {
-                    if (unlink($main_file_path)) {
-                        $files_deleted[] = 'main image';
-                    } else {
-                        $files_failed[] = 'main image';
-                    }
-                }
-            }
-
-            // Delete thumbnail file
-            if (!empty($image['thumbnail_path'])) {
-                $thumb_file_path = '../../' . $image['thumbnail_path'];
-                if (file_exists($thumb_file_path)) {
-                    if (unlink($thumb_file_path)) {
-                        $files_deleted[] = 'thumbnail';
-                    } else {
-                        $files_failed[] = 'thumbnail';
-                    }
-                }
-            }
-
-            if (!empty($files_deleted)) {
-                $file_deletion_message = ' Physical files deleted: ' . implode(', ', $files_deleted) . '.';
-            }
-            if (!empty($files_failed)) {
-                $file_deletion_message .= ' Failed to delete: ' . implode(', ', $files_failed) . '.';
-            }
-        } else {
-            $file_deletion_message = ' Physical files were preserved.';
-        }
-
-        $_SESSION['success_message'] = 'Image deleted successfully!' . $file_deletion_message;
+        $_SESSION['success_message'] = 'Image archived successfully. Linked labels, AI outputs, reports, and files were preserved for audit history.';
         header('Location: list.php');
         exit();
 
@@ -163,14 +107,14 @@ require_once '../../includes/header.php';
             <div class="card border-danger">
                 <div class="card-header bg-danger text-white text-center">
                     <h3 class="mb-0">
-                        <i class="fas fa-exclamation-triangle"></i> Delete Image
+                        <i class="fas fa-box-archive"></i> Archive Image
                     </h3>
                 </div>
 
                 <div class="card-body">
                     <div class="alert alert-danger">
-                        <h5><i class="fas fa-exclamation-circle"></i> Warning!</h5>
-                        <p class="mb-0">Are you sure you want to delete this image? This action <strong>cannot be undone</strong>.</p>
+                        <h5><i class="fas fa-info-circle"></i> Confirm Archive</h5>
+                        <p class="mb-0">This removes the image from active lists while preserving linked labels, AI outputs, reports, and files for audit history.</p>
                     </div>
 
                     <!-- Image Preview -->
@@ -230,41 +174,8 @@ require_once '../../includes/header.php';
                         </div>
                     </div>
 
-                    <!-- Deletion Form -->
+                    <!-- Archive Form -->
                     <form method="POST">
-                        <div class="card mb-3">
-                            <div class="card-header">
-                                <h6 class="mb-0">Deletion Options</h6>
-                            </div>
-                            <div class="card-body">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="delete_files" id="deleteFiles" checked>
-                                    <label class="form-check-label" for="deleteFiles">
-                                        <strong>Delete physical files from server</strong>
-                                    </label>
-                                    <small class="form-text text-muted d-block mt-1">
-                                        <i class="fas fa-info-circle"></i>
-                                        If unchecked, only the database record will be deleted. The physical image files will remain on the server.
-                                    </small>
-                                </div>
-
-                                <?php if ($image['status'] != 'uploaded'): ?>
-                                <div class="alert alert-warning mt-3 mb-0">
-                                    <i class="fas fa-exclamation-triangle"></i>
-                                    <strong>Additional Data Will Be Deleted:</strong>
-                                    <ul class="mb-0 mt-2">
-                                        <?php if ($image['overall_quality']): ?>
-                                        <li>Quality assessment data</li>
-                                        <?php endif; ?>
-                                        <?php if ($image['status'] == 'ai_analyzed' || $image['status'] == 'reviewed'): ?>
-                                        <li>AI-assisted screening results and annotated outputs</li>
-                                        <?php endif; ?>
-                                    </ul>
-                                </div>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-
                         <input type="hidden" name="confirm_delete" value="1">
 
                         <div class="d-flex gap-2 justify-content-end">
@@ -272,8 +183,8 @@ require_once '../../includes/header.php';
                                 <i class="fas fa-times"></i> Cancel
                             </a>
                             <button type="submit" class="btn btn-danger"
-                                    onclick="return confirm('Are you absolutely sure? This action cannot be undone!')">
-                                <i class="fas fa-trash-alt"></i> Yes, Delete Image
+                                    onclick="return confirm('Archive this image? Linked review and AI records will be preserved.')">
+                                <i class="fas fa-box-archive"></i> Archive Image
                             </button>
                         </div>
                     </form>

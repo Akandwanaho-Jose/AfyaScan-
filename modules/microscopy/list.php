@@ -328,7 +328,7 @@ require_once '../../includes/header.php';
                                            title="Edit Slide">
                                             Edit
                                         </a>
-                                        <?php if (hasPermission('delete', 'slides')): ?>
+                                        <?php if (hasPermission('slides', 'delete')): ?>
                                             <a href="delete.php?id=<?php echo $row['slide_id']; ?>"
                                                class="btn btn-sm btn-danger"
                                                onclick="return confirm('Delete this TB slide?')"

@@ -30,7 +30,7 @@ $records_per_page = $view_mode === 'grid' ? 24 : 15;
 $page = isset($_GET['page']) ? max(1, intval($_GET['page'])) : 1;
 $offset = ($page - 1) * $records_per_page;
 
-$where_clauses = ["l.verification_status = 'approved'"];
+$where_clauses = ["l.verification_status = 'approved'", "COALESCE(l.is_active, 1) = 1"];
 $params = [];
 $param_types = '';
 
@@ -113,7 +113,7 @@ $stats = $conn->query("
         SUM(CASE WHEN label = 'negative' THEN 1 ELSE 0 END) as negative,
         SUM(CASE WHEN image_quality = 'good' THEN 1 ELSE 0 END) as good_quality
     FROM labels
-    WHERE verification_status = 'approved'
+    WHERE verification_status = 'approved' AND COALESCE(is_active, 1) = 1
 ")->fetch_assoc();
 
 $base_query = [

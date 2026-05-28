@@ -68,7 +68,8 @@ if (isPost() && post('confirm') == 'yes') {
         } else {
             // Soft delete - preserve data while removing the specimen from the active workflow.
             $stmt = $conn->prepare("UPDATE slides
-                                   SET status = 'excluded',
+                                   SET is_active = 0,
+                                       status = 'excluded',
                                        exclusion_reason = 'Deleted by user',
                                        updated_at = NOW()
                                    WHERE slide_id = ?");

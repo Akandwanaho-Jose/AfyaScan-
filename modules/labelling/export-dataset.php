@@ -101,7 +101,7 @@ function tbFetchApprovedDatasetRows(mysqli $conn) {
         JOIN patients p ON s.patient_id = p.patient_id
         LEFT JOIN users u1 ON l.labeled_by = u1.user_id
         LEFT JOIN users u2 ON l.verified_by = u2.user_id
-        WHERE l.verification_status = 'approved'
+        WHERE l.verification_status = 'approved' AND COALESCE(l.is_active, 1) = 1
         ORDER BY l.verified_at DESC, l.label_id DESC
     ";
 
@@ -145,7 +145,7 @@ unset($dataset_row);
 $label_distribution = $conn->query("
     SELECT label, COUNT(*) as count
     FROM labels
-    WHERE verification_status = 'approved'
+    WHERE verification_status = 'approved' AND COALESCE(is_active, 1) = 1
     GROUP BY label
     ORDER BY count DESC
 ")->fetch_all(MYSQLI_ASSOC);
@@ -153,7 +153,7 @@ $label_distribution = $conn->query("
 $grade_distribution = $conn->query("
     SELECT COALESCE(grade, 'ungraded') as grade_bucket, COUNT(*) as count
     FROM labels
-    WHERE verification_status = 'approved'
+    WHERE verification_status = 'approved' AND COALESCE(is_active, 1) = 1
     GROUP BY COALESCE(grade, 'ungraded')
     ORDER BY count DESC
 ")->fetch_all(MYSQLI_ASSOC);

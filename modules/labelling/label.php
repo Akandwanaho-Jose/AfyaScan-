@@ -49,8 +49,8 @@ if ($image_id) {
         FROM images i
         JOIN slides s ON i.slide_id = s.slide_id
         JOIN patients p ON s.patient_id = p.patient_id
-        LEFT JOIN labels l ON i.image_id = l.image_id
-        WHERE i.image_id = ?
+        LEFT JOIN labels l ON i.image_id = l.image_id AND COALESCE(l.is_active, 1) = 1
+        WHERE i.image_id = ? AND COALESCE(i.is_active, 1) = 1
     ");
     $stmt->bind_param("i", $image_id);
     $stmt->execute();
@@ -81,8 +81,8 @@ if ($image_id) {
         FROM images i
         JOIN slides s ON i.slide_id = s.slide_id
         JOIN patients p ON s.patient_id = p.patient_id
-        LEFT JOIN labels l ON i.image_id = l.image_id
-        WHERE l.label_id IS NULL
+        LEFT JOIN labels l ON i.image_id = l.image_id AND COALESCE(l.is_active, 1) = 1
+        WHERE l.label_id IS NULL AND COALESCE(i.is_active, 1) = 1
         ORDER BY i.uploaded_at ASC
         LIMIT 1
     ");
@@ -106,7 +106,8 @@ $stats = $conn->query("
         SUM(CASE WHEN l.verification_status = 'pending' THEN 1 ELSE 0 END) as pending_review,
         SUM(CASE WHEN l.verification_status = 'approved' THEN 1 ELSE 0 END) as approved_images
     FROM images i
-    LEFT JOIN labels l ON i.image_id = l.image_id
+    LEFT JOIN labels l ON i.image_id = l.image_id AND COALESCE(l.is_active, 1) = 1
+    WHERE COALESCE(i.is_active, 1) = 1
 ")->fetch_assoc();
 
 $progress_percent = (int) (($stats['total_images'] ?? 0) > 0
@@ -143,6 +144,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     bacilli_count = ?,
                     labeling_notes = ?,
                     verification_status = ?,
+                    is_active = 1,
                     updated_at = CURRENT_TIMESTAMP
                 WHERE label_id = ?
             ");

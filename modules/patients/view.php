@@ -305,11 +305,11 @@ require_once '../../includes/header.php';
                 <div class="afya-side-actions">
                     <a href="../slides/add.php?patient_id=<?= (int) $patient_id ?>" class="btn btn-primary">Add Specimen</a>
                     <a href="edit.php?id=<?= (int) $patient_id ?>" class="btn btn-outline-primary">Edit Patient</a>
-                    <?php if (hasPermission('delete', 'patients')): ?>
+                    <?php if (hasPermission('patients', 'delete')): ?>
                         <a href="delete.php?id=<?= (int) $patient_id ?>"
                            class="btn btn-outline-danger"
-                           onclick="return confirm('Are you sure you want to delete this patient and all related records?')">
-                            Delete Patient
+                           onclick="return confirm('Archive this patient and linked workflow records? The records will be preserved for audit history.')">
+                            Archive Patient
                         </a>
                     <?php endif; ?>
                 </div>

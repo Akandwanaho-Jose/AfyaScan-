@@ -53,7 +53,7 @@ $stmt = $conn->prepare("
     JOIN images i ON l.image_id = i.image_id
     JOIN slides s ON i.slide_id = s.slide_id
     JOIN patients p ON s.patient_id = p.patient_id
-    WHERE l.label_id = ?
+    WHERE l.label_id = ? AND COALESCE(l.is_active, 1) = 1
 ");
 $stmt->bind_param("i", $label_id);
 $stmt->execute();
@@ -97,10 +97,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_delete'])) {
             $_SESSION['success'] = "Label permanently deleted.";
 
         } else {
-            // Soft delete (default) - mark as excluded
+            // Soft delete (default) - archive while preserving audit history.
             $stmt = $conn->prepare("
                 UPDATE labels
                 SET verification_status = 'rejected',
+                    is_active = 0,
                     updated_at = CURRENT_TIMESTAMP
                 WHERE label_id = ?
             ");
