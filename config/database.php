@@ -25,7 +25,7 @@ if (is_file($localDatabaseConfig)) {
 }
 
 // Database credentials. Override these with environment variables outside local development.
-defined('DB_HOST') || define('DB_HOST', env_value('DB_HOST', 'localhost'));
+defined('DB_HOST') || define('DB_HOST', env_value('DB_HOST', '	ai-tb-db'));
 defined('DB_USER') || define('DB_USER', env_value('DB_USER', 'root'));
 defined('DB_PASS') || define('DB_PASS', env_value('DB_PASS', ''));
 defined('DB_NAME') || define('DB_NAME', env_value('DB_NAME', 'tb_ai_platform'));
